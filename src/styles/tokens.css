@@ -1,0 +1,27 @@
+:root {
+  /* Core Palette — Figma Hero • Cromo orbital (187:4376) & Dock (192:4581) */
+  --color-bg-obsidian: #07080d;
+  --color-text-primary: #f5f7ff;
+  --color-text-branco-roxado: #f5f3ff;
+  --color-text-white: #ffffff;
+  --color-accent-violet: #834dfb;
+
+  /* Dock & Tooltip Surface (minimalista, zero glow) */
+  --color-dock-bg: #141414;
+  --color-dock-border: #414141;
+  --color-tooltip-bg: #141414;
+  --color-tooltip-border: #414141;
+
+  /* Typography */
+  --font-display: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radii */
+  --radius-stage: 24px;
+  --radius-dock: 40px;
+  --radius-tooltip: 16.834px;
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-med: 200ms;
+}
