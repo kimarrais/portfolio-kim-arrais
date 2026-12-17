@@ -1,0 +1,242 @@
+.social-dock-nav {
+  pointer-events: auto;
+}
+
+.social-dock {
+  --icon-size: 19.503px;
+  --icon-hover-scale: 1.67;
+  --icon-active-scale: 1.56;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 336.43px;
+  height: 52.403px;
+  padding: 16px;
+  gap: 16px;
+  list-style: none;
+  background-color: var(--color-dock-bg);
+  border: 0.45px solid var(--color-dock-border);
+  border-radius: var(--radius-dock);
+}
+
+.social-dock__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex-shrink: 0;
+}
+
+.social-dock__item[data-active="true"] {
+  z-index: 2;
+}
+
+.social-dock__trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social-dock__trigger::after {
+  content: "";
+  position: absolute;
+  inset: -10px -8px;
+}
+
+.social-dock__trigger:focus-visible {
+  outline: 1.5px solid var(--color-accent-violet);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.social-dock__icon {
+  position: relative;
+  display: block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex-shrink: 0;
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: center center;
+  filter: none;
+  will-change: transform;
+  transition: transform var(--duration-med) var(--ease-smooth);
+}
+
+.social-dock__glyph {
+  position: absolute;
+  display: block;
+  background-color: var(--color-text-branco-roxado);
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  pointer-events: none;
+  user-select: none;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.social-dock__trigger[data-active="true"] .social-dock__icon,
+.social-dock__trigger:focus-visible .social-dock__icon {
+  transform: scale(var(--icon-hover-scale));
+}
+
+.social-dock__trigger[data-active="true"] .social-dock__glyph,
+.social-dock__trigger:focus-visible .social-dock__glyph {
+  background-color: var(--color-accent-violet);
+}
+
+.social-dock__trigger:active .social-dock__icon {
+  transform: scale(var(--icon-active-scale));
+  transition-duration: 90ms;
+  transition-timing-function: ease-out;
+}
+
+.social-dock__trigger:active .social-dock__glyph {
+  background-color: var(--color-accent-violet);
+}
+
+/* Pílula tooltip limpa fiel ao frame 192:4581 (zero glow, zero layout shift) */
+.social-dock__tooltip {
+  position: absolute;
+  top: calc(100% + 26px);
+  left: 50%;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.37px 8.05px;
+  white-space: nowrap;
+  pointer-events: none;
+  background-color: var(--color-tooltip-bg);
+  border: 0.5px solid var(--color-tooltip-border);
+  border-radius: var(--radius-tooltip);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 13.556px;
+  letter-spacing: -0.552px;
+  font-variation-settings: "opsz" 14;
+  color: var(--color-text-white);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -3px);
+  transition:
+    opacity 150ms ease,
+    transform 180ms var(--ease-smooth),
+    visibility 150ms linear;
+}
+
+.social-dock__tooltip[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 768px) {
+  .social-dock-nav {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .social-dock {
+    --icon-hover-scale: 1.35;
+    --icon-active-scale: 1.28;
+
+    width: auto;
+    max-width: calc(100vw - 32px);
+    height: auto;
+    padding: 10px 16px;
+    gap: clamp(4px, 1.8vw, 14px);
+    border-radius: var(--radius-dock);
+  }
+
+  .social-dock__item {
+    position: static;
+    width: 36px;
+    height: 36px;
+  }
+
+  .social-dock__trigger::after {
+    inset: 0;
+  }
+
+  .social-dock__tooltip {
+    top: calc(100% + 10px);
+    left: 50%;
+    max-width: calc(100vw - 32px);
+  }
+}
+
+@media (max-width: 480px) {
+  .social-dock {
+    --icon-size: 20px;
+    --icon-hover-scale: 1.25;
+    --icon-active-scale: 1.25;
+
+    width: min(304px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 14px;
+    row-gap: 8px;
+    column-gap: clamp(6px, 2.6vw, 10px);
+    border-radius: 28px;
+  }
+
+  .social-dock__item {
+    position: static;
+    width: 44px;
+    height: 44px;
+  }
+
+  .social-dock__trigger::after {
+    inset: 0;
+  }
+
+  .social-dock__tooltip {
+    top: calc(100% + 10px);
+    left: 50%;
+    max-width: calc(100vw - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-dock__icon {
+    transition: none;
+  }
+
+  .social-dock__glyph {
+    transition: background-color 120ms ease;
+  }
+
+  .social-dock__tooltip {
+    transition: opacity 120ms ease, visibility 120ms linear;
+    transform: translate(-50%, 0);
+  }
+
+  .social-dock__trigger[data-active="true"] .social-dock__icon,
+  .social-dock__trigger:focus-visible .social-dock__icon,
+  .social-dock__trigger:active .social-dock__icon {
+    transform: scale(1.12);
+  }
+}
