@@ -150,6 +150,7 @@
   transform: translate(-50%, 0);
 }
 
+/* Tablet & Mobile (<= 768px): dock na base com tooltip abrindo ACIMA do dock */
 @media (max-width: 768px) {
   .social-dock-nav {
     display: flex;
@@ -164,15 +165,15 @@
     width: auto;
     max-width: calc(100vw - 32px);
     height: auto;
-    padding: 10px 16px;
-    gap: clamp(4px, 1.8vw, 14px);
+    padding: 10px 14px;
+    gap: clamp(4px, 1.4vw, 12px);
     border-radius: var(--radius-dock);
   }
 
   .social-dock__item {
     position: static;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 
   .social-dock__trigger::after {
@@ -180,9 +181,15 @@
   }
 
   .social-dock__tooltip {
-    top: calc(100% + 10px);
+    top: auto;
+    bottom: calc(100% + 10px);
     left: 50%;
     max-width: calc(100vw - 32px);
+    transform: translate(-50%, 3px);
+  }
+
+  .social-dock__tooltip[data-visible="true"] {
+    transform: translate(-50%, 0);
   }
 }
 
@@ -212,11 +219,11 @@
   .social-dock__trigger::after {
     inset: 0;
   }
+}
 
+@media (max-width: 768px) and (max-height: 560px) {
   .social-dock__tooltip {
-    top: calc(100% + 10px);
-    left: 50%;
-    max-width: calc(100vw - 32px);
+    bottom: calc(100% + 6px);
   }
 }
 
